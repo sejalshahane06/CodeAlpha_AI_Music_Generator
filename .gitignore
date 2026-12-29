@@ -1,0 +1,44 @@
+# Datasets & processed training data
+dataset/
+data/
+maestro*/
+processed_music/
+*.npz
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Model checkpoints (kept locally in checkpoints/ — use Git LFS if versioning)
+checkpoints/*.pt
+checkpoints/*.pth
+checkpoints/*.ckpt
+
+# Streamlit secrets / local state
+.streamlit/secrets.toml
+
+# Generated temporary audio / MIDI artifacts
+*.wav
+*.mid
+*.midi
+!assets/*.mid
+
+# Portable local audio binaries and SoundFonts
+tools/
+assets/*.sf2
+
+# IDE & OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Private research notebook
+AI_Music_Generation_Project.ipynb
