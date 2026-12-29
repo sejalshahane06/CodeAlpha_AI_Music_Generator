@@ -31,7 +31,7 @@ This project explores expressive symbolic piano music generation by comparing fo
 
 ## Dataset Information (MAESTRO v3)
 
-> **Dataset not included:** The MAESTRO v3 MIDI files are **not** bundled in this repository due to size and redistribution boundaries. You can obtain the dataset independently from the official Magenta project page (`https://magenta.tensorflow.org/datasets/maestro`) if you wish to inspect or reproduce the original Colab training notebook (`AI_Music_Generation_Project.ipynb`).
+> > **Dataset not included:** The MAESTRO v3 MIDI files are **not** bundled in this repository due to size and redistribution boundaries. You can obtain the dataset independently from the official [Magenta project page](https://magenta.tensorflow.org/datasets/maestro) for research and reproducibility purposes.
 
 | Property | Value |
 | --- | --- |
@@ -62,8 +62,7 @@ To investigate this, the **Weighted Hybrid** model was fine-tuned from the origi
 
 ## Models
 
-All three PyTorch model classes in `models/` are recovered verbatim from `AI_Music_Generation_Project.ipynb` and load with `strict=True`:
-
+The three PyTorch model architectures are implemented in the project's `models/` directory. All four pretrained checkpoints were verified to load successfully using strict state-dictionary matching (`strict=True`):
 | Model | Class | Checkpoint | Parameters | Description |
 | --- | --- | --- | ---: | --- |
 | **LSTM** | `LSTMMusicGenerator` | `lstm_best.pt` | `1,052,885` | Two-layer recurrent baseline capturing local sequential phrasing step by step. |
@@ -96,7 +95,9 @@ No single model is universally best across every metric:
 
 ## Downloading & Installing Model Checkpoints
 
-Because the four trained PyTorch checkpoints total ~78 MB, they are excluded from Git via `.gitignore` and **must be downloaded separately** (for example, from your project release page, cloud storage link, or original Colab training output).
+The four trained PyTorch checkpoints total approximately 78 MB. They are excluded from Git via `.gitignore` to keep the repository lightweight.
+
+Pretrained checkpoint files will be distributed separately through the project's [GitHub Releases](https://github.com/sejalshahane06/CodeAlpha_AI_Music_Generator/releases). Once published, download all four checkpoint files and place them inside the `checkpoints/` directory.
 
 Place all four files inside the `checkpoints/` directory using these **exact filenames**:
 
@@ -157,8 +158,7 @@ python -m unittest discover -s tests -v
 ## Repository Structure
 
 ```text
-AI MUSIC STUDIO/
-├── AI_Music_Generation_Project.ipynb  # Cleaned Colab research & training notebook
+CodeAlpha_AI_Music_Generator/  
 ├── LICENSE                            # MIT License
 ├── README.md
 ├── requirements.txt
@@ -171,7 +171,7 @@ AI MUSIC STUDIO/
 │   └── screenshots/                   # Captured app page screenshots
 ├── checkpoints/
 │   └── README.md                      # Place downloaded .pt checkpoints here
-├── models/                            # Exact recovered PyTorch architectures & loader
+├── models/                             # PyTorch model architectures and checkpoint loader
 ├── pages/                             # Home, Create Music, Compare Models, Music Analysis
 ├── results/
 │   └── final_test_results.csv         # Verified held-out test metrics
